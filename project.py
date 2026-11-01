@@ -1,3 +1,10 @@
+def is_natural_num(number_to_check):
+    '''Проверка, что строка number_to_check - натуральное число.'''
+    if is_int(number_to_check):
+        if int(number_to_check) > 0:
+            return True
+    return False
+
 def is_int(number_to_check):
     '''Проверка, что строку number_to_check можно преобразовать в int.'''
     try:
