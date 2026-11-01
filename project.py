@@ -1,4 +1,37 @@
+def size_entry():
+    '''Функция введения размера массива.'''
+    print('Введите ширину массива.')
+    input_data = ''
+    while not is_natural_num(input_data):
+        input_data = input()
+    width = int(input_data)
+    print('Введите высоту массива.')
+    input_data = ''
+    while not is_natural_num(input_data):
+        input_data = input()
+    height = int(input_data)
+    return width, height
+
+def is_natural_num(number_to_check):
+    '''Проверка, что строка number_to_check - натуральное число.'''
+    if is_int(number_to_check):
+        if int(number_to_check) > 0:
+            return True
+    return False
+
+def is_int(number_to_check):
+    '''Проверка, что строку number_to_check можно преобразовать в int.'''
+    try:
+        number = int(number_to_check)
+        return True
+    except OverflowError:
+        return False
+    except ValueError:
+        return False
+
 def main():
+    width = 0
+    height = 0
     while True:
         action = '0'
         print('Меню')
@@ -10,7 +43,7 @@ def main():
         while action not in ('1', '2', '3', '4', '5'):
             action = input()
         if action == '1':
-            ...
+            width, height = size_entry()
         elif action == '2':
             ...
         elif action == '3':
