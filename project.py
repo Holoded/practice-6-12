@@ -1,3 +1,13 @@
+from random import randint
+
+def array_creation_by_comp(height, width):
+    '''Функция создаёт, заполняет и возвращает массив.'''
+    array = []
+    for _ in range(height):
+        array_row = [randint(0, 100) for _ in range(width)]
+        array.append(array_row)
+    return array
+
 def array_creation_by_user(height, width):
     '''Функция создаёт и возвращает массив, который заполняет человек.'''
     array = []
