@@ -1,3 +1,13 @@
+def is_int(number_to_check):
+    '''Проверка, что строку number_to_check можно преобразовать в int.'''
+    try:
+        number = int(number_to_check)
+        return True
+    except OverflowError:
+        return False
+    except ValueError:
+        return False
+
 def main():
     while True:
         action = '0'
