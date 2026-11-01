@@ -18,6 +18,7 @@ def main():
         elif action == '4':
             ...
         else:
-            ...
+            break
+    print('Выполнение программы завершено.')
 
 main()
