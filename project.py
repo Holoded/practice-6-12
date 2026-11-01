@@ -1,3 +1,17 @@
+def array_creation_by_user(height, width):
+    '''Функция создаёт и возвращает массив, который заполняет человек.'''
+    array = []
+    for line in range(height):
+        array_row = []
+        for column in range(width):
+            print(f'Введите элемент строки {line + 1} столбца {column + 1}.')
+            input_data = ''
+            while not is_int(input_data):
+                input_data = input()
+            array_row.append(int(input_data))
+        array.append(array_row)
+    return array
+
 def size_entry():
     '''Функция введения размера массива.'''
     print('Введите ширину массива.')
@@ -32,6 +46,7 @@ def is_int(number_to_check):
 def main():
     width = 0
     height = 0
+    array = []
     while True:
         action = '0'
         print('Меню')
