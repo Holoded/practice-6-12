@@ -1,5 +1,23 @@
 from random import randint
 
+def array_creation(height, width, input_array):
+    '''Функция создания массива с возможностью выбора способа создания.'''
+    if height == 0 or width == 0:
+        print('Не задан размер массива.')
+        return input_array
+    action = '0'
+    print('Меню создания массива.')
+    print('1. Ввести все элементы вручную.')
+    print('2. Заполнить массив автоматически.')
+    print('3. Назад.')
+    while action not in ('1', '2', '3'):
+        action = input()
+    if action == '1':
+        input_array = array_creation_by_user(height, width)
+    elif action == '2':
+        input_array = array_creation_by_comp(height, width)
+    return input_array
+
 def array_creation_by_comp(height, width):
     '''Функция создаёт, заполняет и возвращает массив.'''
     array = []
@@ -70,7 +88,7 @@ def main():
         if action == '1':
             width, height = size_entry()
         elif action == '2':
-            ...
+            array = array_creation(height, width, array)
         elif action == '3':
             ...
         elif action == '4':
