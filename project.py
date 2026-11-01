@@ -1,5 +1,13 @@
 from random import randint
 
+def viewing(array):
+    '''Функция просмотра массива.'''
+    for array_line in array:
+        str_array_line = f'{array_line[0]:<4}'
+        for column_element in array_line[1:]:
+            str_array_line += f' {column_element:<4}'
+        print(str_array_line)
+
 def array_creation(height, width, input_array):
     '''Функция создания массива с возможностью выбора способа создания.'''
     if height == 0 or width == 0:
@@ -90,7 +98,7 @@ def main():
         elif action == '2':
             array = array_creation(height, width, array)
         elif action == '3':
-            ...
+            viewing(array)
         elif action == '4':
             ...
         else:
