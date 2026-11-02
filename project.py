@@ -1,5 +1,13 @@
 from random import randint
 
+def find_max_number(array):
+    '''Функция выводит номер строки и столбца с максимальным элементом.'''
+    max_number = max([max(array_line) for array_line in array])
+    for line_num, array_line in enumerate(array):
+        for column_num, element in enumerate(array_line):
+            if element == max_number:
+                print(f'Строка {line_num + 1}, столбец {column_num + 1}.')
+
 def tranpose(array):
     ''''Функция транспонирует массив и возвращает его.'''
     width = len(array[0])
@@ -46,7 +54,7 @@ def functions(input_array):
     elif action == '2':
         input_array = sort_columns(input_array)
     elif action == '3':
-        ...
+        find_max_number(input_array)
     elif action == '4':
         ...
     elif action == '5':
