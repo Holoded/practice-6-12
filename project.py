@@ -1,5 +1,23 @@
 from random import randint
 
+def tranpose(array):
+    ''''Функция транспонирует массив и возвращает его.'''
+    width = len(array[0])
+    transposed_array = []
+    for column_num in range(width):
+        transposed_array_line = []
+        for array_line in array:
+            transposed_array_line.append(array_line[column_num])
+        transposed_array.append(transposed_array_line)
+    return transposed_array
+
+def sort_columns(array):
+    '''Функция упорядочивает по возрастанию элементы столбцов массива.'''
+    sorted_transposed_array = []
+    for transposed_array_line in tranpose(array):
+        sorted_transposed_array.append(sorted(transposed_array_line))
+    return tranpose(sorted_transposed_array)
+
 def find_multiples_of_5(array):
     '''Функция выводит на экран элементы массива, кратные 5, и их индексы.'''
     for line_num, array_line in enumerate(array):
@@ -26,7 +44,7 @@ def functions(input_array):
     if action == '1':
         find_multiples_of_5(input_array)
     elif action == '2':
-        ...
+        input_array = sort_columns(input_array)
     elif action == '3':
         ...
     elif action == '4':
