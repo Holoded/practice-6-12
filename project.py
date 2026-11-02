@@ -1,5 +1,27 @@
 from random import randint
 
+def del_lines_and_columns_with_min_num(array):
+    '''Функция удаляет строку и столбец с минимальным элементом массива.'''
+    lines_to_del = []
+    columns_to_del = []
+    min_number = min([min(array_line) for array_line in array])
+    for line_num, array_line in enumerate(array):
+        if min_number in array_line:
+            lines_to_del.append(line_num)
+            for column_num, element in enumerate(array_line):
+                if element == min_number and column_num not in columns_to_del:
+                    columns_to_del.append(column_num)
+    lines_to_del.sort(reverse=True)
+    columns_to_del.sort(reverse=True)
+    for line_to_del in lines_to_del:
+        del array[line_to_del]
+    for line_num, array_line in enumerate(array):
+        for column_to_del in columns_to_del:
+            del array[line_num][column_to_del]
+    while [] in array:
+        array.remove([])
+    return array
+
 def print_unique_elements(array):
     '''Функция выводит все неповторяющиеся элементы массива.'''
     all_elements = []
@@ -69,7 +91,7 @@ def functions(input_array):
     elif action == '4':
         print_unique_elements(input_array)
     elif action == '5':
-        ...
+        input_array = del_lines_and_columns_with_min_num(input_array)
     return input_array
 
 def viewing(array):
