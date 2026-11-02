@@ -1,5 +1,13 @@
 from random import randint
 
+def find_multiples_of_5(array):
+    '''Функция выводит на экран элементы массива, кратные 5, и их индексы.'''
+    for line_num, array_line in enumerate(array):
+        for column_num, element in enumerate(array_line):
+            if element % 5 == 0:
+                print(f'Элемент {element}.')
+                print(f'Строка {line_num + 1}, столбец {column_num + 1}.')
+
 def functions(input_array):
     '''Функция, применяющая к массиву различные функции.'''
     if len(input_array) == 0:
@@ -16,7 +24,7 @@ def functions(input_array):
     while action not in ('1', '2', '3', '4', '5', '6'):
         action = input()
     if action == '1':
-        ...
+        find_multiples_of_5(input_array)
     elif action == '2':
         ...
     elif action == '3':
