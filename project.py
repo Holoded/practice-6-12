@@ -1,5 +1,6 @@
 from random import randint
 
+
 def del_lines_and_columns_with_min_num(array):
     '''Функция удаляет строку и столбец с минимальным элементом массива.'''
     lines_to_del = []
@@ -22,6 +23,7 @@ def del_lines_and_columns_with_min_num(array):
         array.remove([])
     return array
 
+
 def print_unique_elements(array):
     '''Функция выводит все неповторяющиеся элементы массива.'''
     all_elements = []
@@ -33,6 +35,7 @@ def print_unique_elements(array):
             unique_elements.add(element)
     print(*unique_elements)
 
+
 def find_max_number(array):
     '''Функция выводит номер строки и столбца с максимальным элементом.'''
     max_number = max([max(array_line) for array_line in array])
@@ -40,6 +43,7 @@ def find_max_number(array):
         for column_num, element in enumerate(array_line):
             if element == max_number:
                 print(f'Строка {line_num + 1}, столбец {column_num + 1}.')
+
 
 def tranpose(array):
     ''''Функция транспонирует массив и возвращает его.'''
@@ -52,12 +56,14 @@ def tranpose(array):
         transposed_array.append(transposed_array_line)
     return transposed_array
 
+
 def sort_columns(array):
     '''Функция упорядочивает по возрастанию элементы столбцов массива.'''
     sorted_transposed_array = []
     for transposed_array_line in tranpose(array):
         sorted_transposed_array.append(sorted(transposed_array_line))
     return tranpose(sorted_transposed_array)
+
 
 def find_multiples_of_5(array):
     '''Функция выводит на экран элементы массива, кратные 5, и их индексы.'''
@@ -66,6 +72,7 @@ def find_multiples_of_5(array):
             if element % 5 == 0:
                 print(f'Элемент {element}.')
                 print(f'Строка {line_num + 1}, столбец {column_num + 1}.')
+
 
 def functions(input_array):
     '''Функция, применяющая к массиву различные функции.'''
@@ -94,6 +101,7 @@ def functions(input_array):
         input_array = del_lines_and_columns_with_min_num(input_array)
     return input_array
 
+
 def viewing(array):
     '''Функция просмотра массива.'''
     for array_line in array:
@@ -101,6 +109,7 @@ def viewing(array):
         for column_element in array_line[1:]:
             str_array_line += f' {column_element:<4}'
         print(str_array_line)
+
 
 def array_creation(height, width, input_array):
     '''Функция создания массива с возможностью выбора способа создания.'''
@@ -120,6 +129,7 @@ def array_creation(height, width, input_array):
         input_array = array_creation_by_comp(height, width)
     return input_array
 
+
 def array_creation_by_comp(height, width):
     '''Функция создаёт, заполняет и возвращает массив.'''
     array = []
@@ -127,6 +137,7 @@ def array_creation_by_comp(height, width):
         array_row = [randint(0, 100) for _ in range(width)]
         array.append(array_row)
     return array
+
 
 def array_creation_by_user(height, width):
     '''Функция создаёт и возвращает массив, который заполняет человек.'''
@@ -142,6 +153,7 @@ def array_creation_by_user(height, width):
         array.append(array_row)
     return array
 
+
 def size_entry():
     '''Функция введения размера массива.'''
     print('Введите ширину массива.')
@@ -156,12 +168,14 @@ def size_entry():
     height = int(input_data)
     return width, height
 
+
 def is_natural_num(number_to_check):
     '''Проверка, что строка number_to_check - натуральное число.'''
     if is_int(number_to_check):
         if int(number_to_check) > 0:
             return True
     return False
+
 
 def is_int(number_to_check):
     '''Проверка, что строку number_to_check можно преобразовать в int.'''
@@ -172,6 +186,7 @@ def is_int(number_to_check):
         return False
     except ValueError:
         return False
+
 
 def main():
     width = 0
@@ -198,5 +213,6 @@ def main():
         else:
             break
     print('Выполнение программы завершено.')
+
 
 main()
