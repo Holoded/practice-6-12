@@ -1,5 +1,32 @@
 from random import randint
 
+def functions(input_array):
+    '''Функция, применяющая к массиву различные функции.'''
+    if len(input_array) == 0:
+        print('Массив не создан.')
+        return input_array
+    action = '0'
+    print('Меню выполнения функций.')
+    print('1. Вывести на экран элементы массива, кратные 5, и их индексы.')
+    print('2. Упорядочить по возрастанию элементы каждого столбца массива.')
+    print('3. Найти номер строки и столбца максимального элемента массива.')
+    print('4. Найти все неповторяющиеся элементы массива.')
+    print('5. Удалить строку и столбец с минимальным элементом массива.')
+    print('6. Назад.')
+    while action not in ('1', '2', '3', '4', '5', '6'):
+        action = input()
+    if action == '1':
+        ...
+    elif action == '2':
+        ...
+    elif action == '3':
+        ...
+    elif action == '4':
+        ...
+    elif action == '5':
+        ...
+    return input_array
+
 def viewing(array):
     '''Функция просмотра массива.'''
     for array_line in array:
@@ -100,7 +127,7 @@ def main():
         elif action == '3':
             viewing(array)
         elif action == '4':
-            ...
+            array = functions(array)
         else:
             break
     print('Выполнение программы завершено.')
