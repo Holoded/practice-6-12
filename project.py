@@ -1,5 +1,16 @@
 from random import randint
 
+def print_unique_elements(array):
+    '''Функция выводит все неповторяющиеся элементы массива.'''
+    all_elements = []
+    for array_line in array:
+        all_elements.extend(array_line)
+    unique_elements = set()
+    for element in all_elements:
+        if all_elements.count(element) == 1:
+            unique_elements.add(element)
+    print(*unique_elements)
+
 def find_max_number(array):
     '''Функция выводит номер строки и столбца с максимальным элементом.'''
     max_number = max([max(array_line) for array_line in array])
@@ -56,7 +67,7 @@ def functions(input_array):
     elif action == '3':
         find_max_number(input_array)
     elif action == '4':
-        ...
+        print_unique_elements(input_array)
     elif action == '5':
         ...
     return input_array
